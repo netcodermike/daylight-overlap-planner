@@ -1,8 +1,14 @@
 import assert from 'node:assert/strict';
-import { windowSlots, ranges } from './app.mjs';
+import { windowSlots, ranges, localRange } from './app.mjs';
 const first = windowSlots('2026-11-15', 'America/New_York', '09:00', '17:00');
 const second = windowSlots('2026-11-15', 'Europe/Paris', '09:00', '17:00');
 assert.deepEqual(ranges(first.map((value, i) => value && second[i])), [[840, 960]]);
 assert.deepEqual(ranges(windowSlots('2026-07-15', 'America/New_York', '09:00', '17:00')), [[780, 1260]]);
 assert.deepEqual(ranges(windowSlots('2026-11-15', 'UTC', '22:00', '02:00')), [[0, 120], [1320, 1440]]);
 assert.deepEqual(ranges(windowSlots('2026-11-15', 'Asia/Kathmandu', '09:00', '10:00')), [[195, 255]]);
+assert.deepEqual(ranges(windowSlots('2026-11-15', 'UTC', '09:07', '09:08')), [[547, 548]]);
+assert.deepEqual(ranges(windowSlots('2026-03-08', 'America/New_York', '02:00', '02:59')), []);
+assert.deepEqual(ranges(windowSlots('2026-11-01', 'America/New_York', '01:12', '01:28')), [[312, 328], [372, 388]]);
+assert.match(localRange('2026-11-15', 'Asia/Kathmandu', [1410, 1440]), /16 Nov.*05:15.*05:45/);
+assert.throws(() => windowSlots('2026-02-30', 'UTC', '09:00', '10:00'), /valid UTC date/);
+assert.throws(() => windowSlots('2026-02-28', 'UTC', '24:00', '10:00'), /00:00 and 23:59/);

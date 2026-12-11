@@ -12,7 +12,7 @@ Run the following command in this repository and open [localhost:8000](http://lo
 
     python -m http.server 8000
 
-Select a UTC date and two local time windows in 15-minute increments. The browser's IANA time-zone rules handle ordinary daylight-saving changes. A window with equal start and end has zero length.
+Select a UTC date and two local time windows to the minute. Overlap ranges show their UTC times and the date, clock time, and UTC offset in both selected zones. The browser's IANA rules account for missing and repeated hours during daylight-saving changes. Equal start and end times produce a zero-length window. Historical offsets are displayed at minute resolution.
 
 ## Verify
 
